@@ -192,6 +192,7 @@ html[lang=de] .hero h1{max-width:12ch;font-size:clamp(2.45rem,5.6vw,4.7rem)}
 .faq em{font-style:normal;font-weight:600;color:var(--ink)}
 
 /* Store button and gift ideas in the hero (2026-11-20) */
+.free{margin:-.35em 0 1.1em;font-weight:700;font-size:1.05rem}
 .get{display:flex;flex-wrap:wrap;align-items:center;gap:14px 16px;margin:0}
 .play{display:inline-block;line-height:0;border-radius:10px}
 .play img{height:56px;width:auto}
