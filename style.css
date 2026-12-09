@@ -31,8 +31,8 @@ a{color:var(--coral-text);text-underline-offset:.18em}
 a:hover{text-decoration-thickness:2px}
 :focus-visible{outline:3px solid currentColor;outline-offset:3px;border-radius:4px}
 .wrap{max-width:var(--max);margin-inline:auto;padding-inline:var(--gutter)}
-.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:var(--bg);padding:.6em 1em;border-radius:8px;z-index:10}
-.skip:focus{left:8px}
+.skip{position:absolute;inset-inline-start:-999px;top:8px;background:var(--ink);color:var(--bg);padding:.6em 1em;border-radius:8px;z-index:10}
+.skip:focus{inset-inline-start:8px}
 
 /* Coral fields: the app icon's colour, flat. Text on them is the charcoal ink, never white. */
 .coral{background:var(--coral);color:var(--on-coral)}
@@ -277,8 +277,8 @@ a.g-name:hover{text-decoration:underline}
   @media (min-width:640px){.g-compare tbody{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.g-compare tr{margin:0}}
   .g-compare tr.g-ours{background:var(--pick-tint);box-shadow:0 0 0 2px var(--pick)}
   .g-compare tbody th,.g-compare .g-ours th{padding:14px 18px 12px;border-top:0;box-shadow:none}
-  .g-compare td{display:grid;grid-template-columns:5.6em minmax(0,1fr);gap:12px;padding:10px 18px}
-  .g-compare td::before{content:attr(data-label);font:600 .84rem/1.65 var(--round);color:var(--muted)}
+  .g-compare td{display:grid;grid-template-columns:minmax(0,7.4em) minmax(0,1fr);gap:12px;padding:10px 18px}
+  .g-compare td::before{content:attr(data-label);font:600 .84rem/1.65 var(--round);color:var(--muted);min-width:0;overflow-wrap:break-word;hyphens:auto;line-height:1.3;padding-top:.2em}
   .g-name{font-size:1.15rem}
 }
 
@@ -391,6 +391,51 @@ a.g-name:hover{text-decoration:underline}
   .g-vs tbody{display:block}
   .g-vs tr{margin:0 0 12px}
   .g-vs .g-ours-cell{background:var(--pick-tint);border-radius:0 0 22px 22px;margin:6px 0 -8px;padding-block:12px 14px}
-  .g-vs td{grid-template-columns:6.2em minmax(0,1fr)}
+  .g-vs td{grid-template-columns:minmax(0,7.4em) minmax(0,1fr)}
 }
 .page-head .get{margin-top:28px}
+
+/* Guides in every language (2026-12-09): language picker, right-to-left, scripts without word spacing tricks */
+.lp{position:relative}
+.lp summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:.4em;padding:.5em .85em;border-radius:999px;font-weight:600;font-size:.95rem}
+.lp summary::-webkit-details-marker{display:none}
+.lp summary::after{content:"";width:.42em;height:.42em;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-.15em) rotate(45deg);margin-inline-start:.15em}
+.lp[open] summary::after{transform:translateY(.1em) rotate(-135deg)}
+.lp summary:hover,.lp[open] summary{background:rgba(23,21,26,.12)}
+.lp summary svg{width:1.05em;height:1.05em;flex:none}
+.lp ul{position:absolute;inset-inline-end:0;top:calc(100% + 8px);z-index:20;margin:0;padding:10px;list-style:none;background:var(--surface);color:var(--ink);border-radius:20px;box-shadow:0 0 0 1px var(--line),0 24px 48px -16px rgba(23,21,26,.35);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;width:min(560px,calc(100vw - 32px));max-height:min(70vh,560px);overflow:auto}
+.lp li a{display:block;padding:.5em .75em;border-radius:10px;color:inherit;text-decoration:none;font-weight:500;font-size:.92rem;line-height:1.3}
+.lp li a:hover{background:var(--line)}
+.lp li a[aria-current]{background:var(--pick-tint);color:var(--ink);font-weight:700}
+@media (max-width:640px){.lp ul{grid-template-columns:repeat(2,minmax(0,1fr));position:fixed;top:76px;inset-inline:16px;width:auto;max-height:calc(100dvh - 100px)}.lp summary span{display:none}}
+.top nav{align-items:center}
+
+[dir=rtl] .g-compare th,[dir=rtl] .g-compare td{text-align:right}
+[dir=rtl] .g-ours tbody th,[dir=rtl] .g-compare .g-ours th{box-shadow:inset -6px 0 0 var(--pick)}
+[dir=rtl] .g-vs tbody tr:last-child .g-ours-cell{border-bottom-right-radius:0;border-bottom-left-radius:26px}
+@media (min-width:920px){[dir=rtl] .g-band .stack,[dir=rtl] .g-band .g-cap{margin-left:0;margin-right:auto}}
+@media (max-width:959px){[dir=rtl] .g-compare .g-ours th{box-shadow:none}}
+
+/* Scripts where tight negative tracking and a sub-1 line height clip or crowd the glyphs */
+:is(:lang(ja),:lang(ko),:lang(zh),:lang(th),:lang(hi),:lang(mr),:lang(bn),:lang(pa),:lang(gu),:lang(ta),:lang(te),:lang(kn),:lang(ml),:lang(or),:lang(ar),:lang(ur),:lang(he)) :is(h1,h2,h3,.note b){letter-spacing:0}
+:is(:lang(ja),:lang(ko),:lang(zh)) h1{line-height:1.12}
+:is(:lang(ja),:lang(ko),:lang(zh)) h2{line-height:1.18}
+:is(:lang(th),:lang(hi),:lang(mr),:lang(bn),:lang(pa),:lang(gu),:lang(ta),:lang(te),:lang(kn),:lang(ml),:lang(or),:lang(ar),:lang(ur)) h1{line-height:1.25}
+:is(:lang(th),:lang(hi),:lang(mr),:lang(bn),:lang(pa),:lang(gu),:lang(ta),:lang(te),:lang(kn),:lang(ml),:lang(or),:lang(ar),:lang(ur)) h2{line-height:1.3}
+:lang(he) h1,:lang(he) h2{line-height:1.1}
+:lang(ko) :is(h1,h2,h3,p,dd,dt,td,th){word-break:keep-all}
+:is(:lang(ta),:lang(ml),:lang(te),:lang(kn)) h1{font-size:clamp(2.1rem,4.8vw,4.2rem)}
+:is(:lang(ta),:lang(ml),:lang(te),:lang(kn)) h2{font-size:clamp(1.7rem,3.6vw,2.9rem)}
+:is(:lang(ta),:lang(ml),:lang(te),:lang(kn)) .closing h2{font-size:clamp(2rem,4.8vw,4.2rem)}
+:lang(ja) :is(h1,h2,h3,.lede,.g-cap){word-break:auto-phrase}
+/* Long compound words (de, nl, sv, fi, ...) in big headlines: hyphenate on phones, never run off the screen */
+:is(.g-hero,.g-main) :is(h1,h2,h3){overflow-wrap:break-word}
+@media (max-width:640px){:is(.g-hero,.g-main) :is(h1,h2,h3):not(:lang(en)){hyphens:auto}}
+.g-hero,.g-main{overflow-wrap:break-word}
+.g-compare td>span{min-width:0}
+@media (max-width:959px){.g-compare td>span:not(:lang(en)){hyphens:auto}}
+.g-main :is(.split,.band-grid,.g-inside)>*,.closing-grid>*,.g-hero-grid>*,.g-pick-app>div{min-width:0}
+.g-act{flex-wrap:wrap}
+.g-act span{text-align:center}
+.g-hero .pill{max-width:100%;white-space:normal}
+.g-hero .pill b{overflow-wrap:anywhere;hyphens:auto}
