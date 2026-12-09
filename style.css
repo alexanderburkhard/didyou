@@ -430,7 +430,8 @@ a.g-name:hover{text-decoration:underline}
 :lang(ja) :is(h1,h2,h3,.lede,.g-cap){word-break:auto-phrase}
 /* Long compound words (de, nl, sv, fi, ...) in big headlines: hyphenate on phones, never run off the screen */
 :is(.g-hero,.g-main) :is(h1,h2,h3){overflow-wrap:break-word}
-@media (max-width:640px){:is(.g-hero,.g-main) :is(h1,h2,h3):not(:lang(en)){hyphens:auto}}
+:is(.g-hero,.g-main) :is(h1,h2,h3):not(:lang(en)){hyphens:auto;hyphenate-limit-chars:12 5 5;-webkit-hyphenate-limit-before:5;-webkit-hyphenate-limit-after:5}
+@media (max-width:640px){:is(.g-hero,.g-main) :is(h1,h2,h3):not(:lang(en)){hyphenate-limit-chars:10 4 4}}
 .g-hero,.g-main{overflow-wrap:break-word}
 .g-compare td>span{min-width:0}
 @media (max-width:959px){.g-compare td>span:not(:lang(en)){hyphens:auto}}
@@ -439,3 +440,5 @@ a.g-name:hover{text-decoration:underline}
 .g-act span{text-align:center}
 .g-hero .pill{max-width:100%;white-space:normal}
 .g-hero .pill b{overflow-wrap:anywhere;hyphens:auto}
+.closing p.fine{max-width:none;text-wrap:pretty}
+:is(.g-hero,.g-main) :is(h1,h2,h3):lang(de){hyphens:manual}
