@@ -208,3 +208,189 @@ html[lang=de] .hero h1{max-width:12ch;font-size:clamp(2.45rem,5.6vw,4.7rem)}
 .foot .tm{font-size:.8rem;color:var(--muted)}
 .hero-grid{grid-template-columns:minmax(0,1fr)}
 @media (min-width:920px){.hero-grid{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}}
+
+/* Guides: comparison pages (2026-12-09) */
+:root{--pick:#0F7A6C;--pick-ink:#FFFFFF;--pick-tint:#E3F4F0}
+@media (prefers-color-scheme:dark){:root{--pick:#4CC9B8;--pick-ink:#0E2A26;--pick-tint:#1C3330}}
+.closing p.get{max-width:none}
+.g-hero p,.g-main p,.g-main dd{text-wrap:pretty}
+.g-hero-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:40px;padding-block:clamp(20px,4vw,48px) clamp(48px,8vw,104px)}
+@media (min-width:920px){.g-hero-grid{grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:64px;align-items:center}}
+.g-hero h1{font-size:clamp(2.55rem,5.7vw,4.7rem);max-width:13ch;margin-bottom:.38em}
+.g-hero .lede{max-width:35ch;margin:0}
+.g-byline{margin:1.7em 0 0;font-size:.95rem;font-weight:600;color:var(--on-coral-2)}
+.g-byline span{white-space:nowrap}
+
+/* The pick card: always white on the coral field, like the hero pill */
+.g-tag{display:inline-block;margin:0 0 16px;padding:.34em .85em;border-radius:999px;background:#0F7A6C;color:#fff;font:700 .84rem/1.2 var(--round);letter-spacing:.01em}
+.g-pick{background:#fff;color:#17151A;border-radius:30px;padding:clamp(22px,3vw,34px);box-shadow:0 34px 56px -30px rgba(58,21,23,.65)}
+.g-pick-app{display:flex;align-items:center;gap:15px;margin-bottom:16px}
+.g-pick-app img{flex:none;width:62px;height:62px;border-radius:15px;box-shadow:0 6px 14px -6px rgba(58,21,23,.5)}
+.g-pick-app h2{font-size:2rem;line-height:1;letter-spacing:-.04em}
+.g-pick-app p{margin:.35em 0 0;font-size:.95rem;line-height:1.3;color:#5B5760}
+.g-pick-answer{margin:0 0 22px;font-size:1.1rem;line-height:1.5}
+.g-pick .get{gap:10px 12px}
+.g-pick .play img{height:50px}
+.g-pick-more{margin:18px 0 0;font-size:.95rem;font-weight:600}
+@media (max-width:440px){.g-pick .play img{height:44px}.g-pick .get{gap:8px 10px}}
+@media (min-width:920px) and (max-width:1100px){.g-pick .play img{height:42px}}
+
+/* Sections */
+.g-sec{padding-block:clamp(56px,9vw,112px)}
+.g-sec+.g-sec{padding-top:0}
+.g-sec-head{margin-bottom:clamp(24px,4vw,44px)}
+.g-sec-head h2{max-width:18ch}
+.g-main .fact p{max-width:56ch}
+.g-main .fact p b{color:var(--ink);font-weight:600}
+.g-after{margin:26px 0 0;max-width:56ch;font-size:1.12rem;line-height:1.5}
+
+/* The comparison: a table from 960px, one card per app below */
+.g-table{background:var(--surface);border-radius:26px;box-shadow:0 0 0 1px var(--line);overflow:hidden}
+.g-compare{border-collapse:collapse;width:100%;font-size:.98rem;line-height:1.4}
+.g-compare th,.g-compare td{text-align:left;vertical-align:top;padding:19px 20px;border-top:1px solid var(--line)}
+.g-compare thead th{border-top:0;padding-block:17px 15px;font:600 .88rem/1.3 var(--round);color:var(--muted);vertical-align:bottom}
+.g-compare thead small{display:block;font-weight:500;font-size:.8rem}
+.g-compare tbody th{font-weight:400}
+@media (min-width:960px){.g-compare tbody th{width:23%}.g-compare td:nth-child(2){width:13%}.g-compare td:nth-child(3){width:21%}.g-compare td:nth-child(4){width:23%}}
+.g-name{font:700 1.08rem/1.25 var(--display);letter-spacing:-.015em;color:var(--ink);text-decoration:none}
+a.g-name:hover{text-decoration:underline}
+.g-by{display:block;margin-top:3px;font-size:.86rem;line-height:1.3;color:var(--muted)}
+.g-ours{background:var(--pick-tint)}
+.g-ours tbody th,.g-compare .g-ours th{box-shadow:inset 6px 0 0 var(--pick)}
+.g-ours .g-name{display:inline-flex;align-items:center;gap:10px;font-size:1.2rem}
+.g-ours .g-name img{width:30px;height:30px;border-radius:8px}
+.g-ours .g-tag{display:block;width:fit-content;margin:0 0 10px;background:var(--pick);color:var(--pick-ink)}
+.g-yes,.g-no,.g-mid{display:grid;grid-template-columns:1.2rem minmax(0,1fr);gap:.55rem}
+.g-yes::before,.g-no::before,.g-mid::before{width:1.2rem;height:1.2rem;margin-top:.08rem;border-radius:50%;display:grid;place-items:center;font:800 .7rem/1 var(--font)}
+.g-yes::before{content:"✓";content:"✓" / "";background:var(--chill);color:var(--surface)}
+.g-no::before{content:"✕";content:"✕" / "";background:color-mix(in srgb,var(--relentless) 15%,transparent);color:var(--relentless)}
+.g-mid::before{content:"–";content:"–" / "";background:color-mix(in srgb,var(--muted) 18%,transparent);color:var(--muted)}
+.g-ours .g-yes{font-weight:650}
+.g-plain{display:grid;grid-template-columns:1.2rem minmax(0,1fr);gap:.55rem;color:var(--muted)}
+.g-plain::before{content:""}
+@media (max-width:959px){
+  .g-table{background:none;box-shadow:none;border-radius:0;overflow:visible}
+  .g-compare,.g-compare tbody,.g-compare tr,.g-compare th,.g-compare td{display:block}
+  .g-compare thead{display:none}
+  .g-compare tr{background:var(--surface);border-radius:22px;box-shadow:0 0 0 1px var(--line);padding:6px 0 8px;margin-bottom:12px}
+  .g-compare tr:last-child{margin-bottom:0}
+  @media (min-width:640px){.g-compare tbody{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.g-compare tr{margin:0}}
+  .g-compare tr.g-ours{background:var(--pick-tint);box-shadow:0 0 0 2px var(--pick)}
+  .g-compare tbody th,.g-compare .g-ours th{padding:14px 18px 12px;border-top:0;box-shadow:none}
+  .g-compare td{display:grid;grid-template-columns:5.6em minmax(0,1fr);gap:12px;padding:10px 18px}
+  .g-compare td::before{content:attr(data-label);font:600 .84rem/1.65 var(--round);color:var(--muted)}
+  .g-name{font-size:1.15rem}
+}
+
+/* The pick, told with the app's own notifications on the dark band */
+.g-band{scroll-margin-top:0}
+.g-band .band-grid{align-items:center}
+.g-band h2{max-width:13ch;font-size:clamp(2.3rem,5.2vw,4.3rem)}
+.g-band .g-tag{background:var(--pick);color:var(--pick-ink)}
+.g-band-copy>p:not(.g-tag){max-width:42ch;margin:1.5em 0 0;font-size:1.12rem;line-height:1.55}
+.g-band-copy>p+p:not(.g-tag){margin-top:.9em}
+.g-band .stack{justify-self:start}
+@media (min-width:920px){.g-band .stack,.g-band .g-cap{justify-self:end;margin-left:auto}}
+.g-band .note{background:#F7F5F8;box-shadow:none;animation:none;margin:0}
+.g-band .note p{color:inherit;max-width:none}
+.g-band .g-live .note:nth-child(6){background:var(--coral);color:#17151A}
+.g-band .g-live .note:nth-child(6) time{color:#3A1517}
+/* One birthday, played in CSS: six reminders arrive, Done is tapped, the day goes quiet. 12 s loop, no script. */
+.g-live{position:relative;gap:8px}
+.g-live .note{padding:11px 14px 12px;margin:0;background:#F7F5F8;color:#17151A}
+.g-live .note time{color:#5A5560}
+.g-live .note b{font-size:.98rem;letter-spacing:-.005em}
+.g-live .note p{font-size:.93rem}
+.g-live .note:nth-child(1){animation:g-n1 12s infinite}
+.g-live .note:nth-child(2){animation:g-n2 12s infinite}
+.g-live .note:nth-child(3){animation:g-n3 12s infinite}
+.g-live .note:nth-child(4){animation:g-n4 12s infinite}
+.g-live .note:nth-child(5){animation:g-n5 12s infinite}
+.g-live .note:nth-child(6){animation:g-n6 12s infinite}
+.g-act{display:flex;justify-content:flex-end;gap:8px;list-style:none;animation:g-act 12s infinite}
+.g-act span{border-radius:999px;padding:.45em .95em;font-weight:650;font-size:.92rem;background:rgba(247,245,248,.14);color:#F3F0F4}
+.g-act .g-act-done{background:#F7F5F8;color:#17151A;animation:g-press 12s infinite}
+.g-quiet{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:6px;text-align:center;list-style:none;opacity:0;animation:g-quiet 12s infinite;pointer-events:none}
+.g-quiet b{font:800 clamp(2.2rem,4vw,3rem)/1 var(--display);letter-spacing:-.04em;color:#4CC9B8}
+.g-quiet>span{font-size:1.05rem;color:var(--band-muted)}
+@keyframes g-n1{0%,3.3%{opacity:0;transform:translateY(-10px) scale(.98)}6.2%,66.7%{opacity:1;transform:none}71.7%,100%{opacity:0;transform:translateY(10px) scale(.97)}}
+@keyframes g-n2{0%,11.7%{opacity:0;transform:translateY(-10px) scale(.98)}14.6%,66.7%{opacity:1;transform:none}71.7%,100%{opacity:0;transform:translateY(10px) scale(.97)}}
+@keyframes g-n3{0%,20%{opacity:0;transform:translateY(-10px) scale(.98)}22.9%,66.7%{opacity:1;transform:none}71.7%,100%{opacity:0;transform:translateY(10px) scale(.97)}}
+@keyframes g-n4{0%,28.3%{opacity:0;transform:translateY(-10px) scale(.98)}31.2%,66.7%{opacity:1;transform:none}71.7%,100%{opacity:0;transform:translateY(10px) scale(.97)}}
+@keyframes g-n5{0%,36.7%{opacity:0;transform:translateY(-10px) scale(.98)}39.6%,66.7%{opacity:1;transform:none}71.7%,100%{opacity:0;transform:translateY(10px) scale(.97)}}
+@keyframes g-n6{0%,45%{opacity:0;transform:translateY(-10px) scale(.98)}47.9%,66.7%{opacity:1;transform:none}71.7%,100%{opacity:0;transform:translateY(10px) scale(.97)}}
+@keyframes g-act{0%,52.5%{opacity:0;transform:translateY(-6px)}55.4%,66.7%{opacity:1;transform:none}71.7%,100%{opacity:0}}
+@keyframes g-press{0%,60.8%{transform:none;background:#F7F5F8;color:#17151A}61.9%{transform:scale(.92)}63.3%,100%{transform:none;background:#4CC9B8;color:#0E2A26}}
+@keyframes g-quiet{0%,72.9%{opacity:0;transform:scale(.96)}76.7%,94.2%{opacity:1;transform:none}98.3%,100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){
+  .g-live .note,.g-act,.g-act .g-act-done{animation:none;opacity:1;transform:none}
+  .g-quiet{display:none}
+}
+.g-band .g-cap{max-width:480px;margin-top:16px;margin-bottom:0;font-size:.92rem;color:var(--band-muted)}
+
+/* What is in the app */
+.g-inside{display:grid;grid-template-columns:minmax(0,1fr);gap:48px}
+@media (min-width:920px){.g-inside{grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:64px;align-items:start}.g-inside .phones{position:sticky;top:32px}}
+.g-inside h2+p{margin:.9em 0 0;max-width:44ch;color:var(--muted);font-size:1.12rem;line-height:1.5}
+.g-feats{display:grid;grid-template-columns:minmax(0,1fr);gap:0 36px;margin:36px 0 32px}
+@media (min-width:600px){.g-feats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.g-feats div{padding-block:18px 20px;border-top:1px solid var(--line)}
+.g-feats h3{font-weight:700;font-size:1.17rem;line-height:1.25;letter-spacing:-.02em;margin-bottom:.3em}
+.g-feats p{margin:0;color:var(--muted);font-size:1rem;line-height:1.5}
+.g-fine{margin:14px 0 0;font-size:.95rem;color:var(--muted)}
+.g-inside .play img{height:50px}
+@media (max-width:919px){.g-inside .phones{margin:0 auto 12px}}
+@media (max-width:440px){.g-inside .play img{height:46px}.g-inside .get{gap:10px 12px}}
+
+/* The other apps */
+.g-app{display:grid;grid-template-columns:minmax(0,13rem) minmax(0,1fr);gap:10px 28px;padding-block:24px 26px;border-top:1px solid var(--line);scroll-margin-top:16px}
+.g-app:last-child{border-bottom:1px solid var(--line)}
+.g-app h3{font-weight:700;font-size:1.25rem;line-height:1.2;letter-spacing:-.02em}
+.g-plat{display:inline-block;margin:10px 0 0;padding:.22em .75em;border-radius:999px;box-shadow:0 0 0 1.5px var(--line);font:600 .82rem/1.4 var(--round);color:var(--muted)}
+.g-app p{margin:0;max-width:56ch}
+.g-app p+p{margin-top:.6em}
+.g-app .g-catch{color:var(--muted)}
+.g-catch b{color:var(--coral-text);font-weight:700}
+@media (max-width:599px){.g-app{grid-template-columns:minmax(0,1fr)}}
+.g-main .faq{max-width:none}
+.g-main .faq dd{max-width:60ch}
+.g-sources{margin:0;padding-block:22px 0;border-top:1px solid var(--line);font-size:.88rem;line-height:1.7;color:var(--muted)}
+.g-sources a{color:inherit}
+.g-end{padding-bottom:clamp(48px,7vw,80px)}
+/* The Done moment: the check pops in and the app's confetti flies out of it (same 22 pieces and palette as ConfettiBurst). */
+.g-check{position:relative;display:inline-block;animation:g-pop 12s infinite}
+.g-confetti{position:absolute;left:50%;top:50%;width:0;height:0}
+.g-confetti i{position:absolute;left:0;top:0;translate:-50% -50%;opacity:0;animation:g-conf 12s infinite}
+@keyframes g-pop{0%,72.9%{transform:scale(.2)}74.6%{transform:scale(1.18)}75.8%,100%{transform:scale(1)}}
+@keyframes g-conf{
+  0%,73.4%{opacity:0;transform:translate(0,0) rotate(0)}
+  73.5%{opacity:1;transform:translate(0,0) rotate(0)}
+  75.1%{opacity:1;transform:translate(calc(var(--x)*.62),calc(var(--y)*.62)) rotate(calc(var(--r)*.2))}
+  77.1%{opacity:1;transform:translate(calc(var(--x)*.9),calc(var(--y)*.9 + 8px)) rotate(calc(var(--r)*.45))}
+  79.8%{opacity:1;transform:translate(var(--x),calc(var(--y) + 26px)) rotate(calc(var(--r)*.8))}
+  82.8%,100%{opacity:0;transform:translate(var(--x),calc(var(--y) + 62px)) rotate(var(--r))}
+}
+@media (prefers-reduced-motion:reduce){.g-check,.g-confetti i{animation:none}.g-confetti{display:none}}
+
+/* Facebook alternative page (2026-12-09): the five steps and the side-by-side table */
+.g-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.g-steps{list-style:none;margin:0;padding:0;counter-reset:step}
+.g-steps li{counter-increment:step;display:grid;grid-template-columns:3rem minmax(0,1fr);gap:4px 18px;padding-block:22px 24px;border-top:1px solid var(--line)}
+.g-steps li:last-child{border-bottom:1px solid var(--line)}
+.g-steps li::before{content:counter(step);grid-row:span 2;display:grid;place-items:center;width:2.6rem;height:2.6rem;border-radius:50%;background:var(--ink);color:var(--bg);font:800 1.15rem/1 var(--round)}
+.g-steps h3{font-weight:700;font-size:1.25rem;line-height:1.25;letter-spacing:-.02em;align-self:center}
+.g-steps p{margin:0;color:var(--muted);max-width:52ch}
+.g-steps li:last-child::before{background:var(--pick);color:var(--pick-ink)}
+#move .get{margin-top:28px}
+.g-vs thead th.g-ours-cell{color:var(--ink);font-weight:700}
+.g-vs .g-ours-cell{background:var(--pick-tint)}
+.g-vs tbody th{font-weight:650}
+.g-vs tbody tr:last-child .g-ours-cell{border-bottom-right-radius:26px}
+@media (min-width:960px){.g-vs tbody th{width:24%}.g-vs td:nth-child(2),.g-vs td:nth-child(3){width:38%}}
+@media (max-width:959px){
+  .g-vs tbody{display:block}
+  .g-vs tr{margin:0 0 12px}
+  .g-vs .g-ours-cell{background:var(--pick-tint);border-radius:0 0 22px 22px;margin:6px 0 -8px;padding-block:12px 14px}
+  .g-vs td{grid-template-columns:6.2em minmax(0,1fr)}
+}
+.page-head .get{margin-top:28px}
