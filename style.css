@@ -161,7 +161,7 @@ html[lang=de] .hero h1{max-width:12ch;font-size:clamp(2.45rem,5.6vw,4.7rem)}
 .closing-icon{width:clamp(120px,17vw,220px);height:auto;border-radius:22.5%;transform:rotate(-6deg);box-shadow:0 28px 44px -20px rgba(58,21,23,.7)}
 .closing h2{font-size:clamp(2.4rem,6.4vw,5.4rem);line-height:.98;letter-spacing:-.045em;max-width:12ch}
 .closing p{max-width:34ch}
-.closing .lede{margin-top:1.1em}
+.closing .lede{margin-top:1.1em;max-width:none;text-wrap:pretty}
 .closing .fine{font-size:.98rem;margin:0}
 
 /* Footer */
