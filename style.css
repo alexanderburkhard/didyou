@@ -197,7 +197,7 @@ html[lang=de] .hero h1{max-width:12ch;font-size:clamp(2.45rem,5.6vw,4.7rem)}
 @media (max-width:480px){.pill{font-size:.9rem;padding:.45em .9em}}
 .get{display:flex;flex-wrap:wrap;align-items:center;gap:14px 16px;margin:0}
 .play{display:inline-block;line-height:0;border-radius:10px}
-.play img{height:56px;width:auto}
+.play img{height:calc(56px*var(--bs,1));width:auto}
 .play:focus-visible{outline:3px solid var(--on-coral);outline-offset:3px}
 .gift-hero{margin-top:28px;max-width:38rem;background:rgba(255,255,255,.26);border-radius:22px;padding:18px 20px 20px}
 .gift-kick{margin:0 0 .3em;font-weight:800;font-size:1.15rem}
@@ -230,10 +230,10 @@ html[lang=de] .hero h1{max-width:12ch;font-size:clamp(2.45rem,5.6vw,4.7rem)}
 .g-pick-app p{margin:.35em 0 0;font-size:.95rem;line-height:1.3;color:#5B5760}
 .g-pick-answer{margin:0 0 22px;font-size:1.1rem;line-height:1.5}
 .g-pick .get{gap:10px 12px}
-.g-pick .play img{height:50px}
+.g-pick .play img{height:calc(50px*var(--bs,1))}
 .g-pick-more{margin:18px 0 0;font-size:.95rem;font-weight:600}
-@media (max-width:440px){.g-pick .play img{height:44px}.g-pick .get{gap:8px 10px}}
-@media (min-width:920px) and (max-width:1100px){.g-pick .play img{height:42px}}
+@media (max-width:440px){.g-pick .play img{height:calc(44px*var(--bs,1))}.g-pick .get{gap:8px 10px}}
+@media (min-width:920px) and (max-width:1100px){.g-pick .play img{height:calc(42px*var(--bs,1))}}
 
 /* Sections */
 .g-sec{padding-block:clamp(56px,9vw,112px)}
@@ -338,9 +338,9 @@ a.g-name:hover{text-decoration:underline}
 .g-feats h3{font-weight:700;font-size:1.17rem;line-height:1.25;letter-spacing:-.02em;margin-bottom:.3em}
 .g-feats p{margin:0;color:var(--muted);font-size:1rem;line-height:1.5}
 .g-fine{margin:14px 0 0;font-size:.95rem;color:var(--muted)}
-.g-inside .play img{height:50px}
+.g-inside .play img{height:calc(50px*var(--bs,1))}
 @media (max-width:919px){.g-inside .phones{margin:0 auto 12px}}
-@media (max-width:440px){.g-inside .play img{height:46px}.g-inside .get{gap:10px 12px}}
+@media (max-width:440px){.g-inside .play img{height:calc(46px*var(--bs,1))}.g-inside .get{gap:10px 12px}}
 
 /* The other apps */
 .g-app{display:grid;grid-template-columns:minmax(0,13rem) minmax(0,1fr);gap:10px 28px;padding-block:24px 26px;border-top:1px solid var(--line);scroll-margin-top:16px}
