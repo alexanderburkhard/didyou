@@ -8,6 +8,7 @@
 <title>Did You? – Birthday Reminder</title>
 <meta name="description" content="The reminder that won’t let it go, for birthdays and anniversaries. It keeps reminding you through the day until you’ve actually congratulated them.">
 <meta name="theme-color" content="#FF5A55">
+<meta property="og:site_name" content="Did You? Birthday Reminder">
 <meta property="og:title" content="Did You? – Birthday Reminder">
 <meta property="og:description" content="The reminder that won’t let it go, for birthdays and anniversaries. It keeps reminding you through the day until you’ve actually congratulated them.">
 <meta property="og:image" content="https://didyou.day/img/og-en.png">
@@ -22,6 +23,49 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebSite",
+   "@id": "https://didyou.day/#website",
+   "name": "Did You? Birthday Reminder",
+   "alternateName": [
+    "Did You?",
+    "didyou.day"
+   ],
+   "url": "https://didyou.day/",
+   "inLanguage": "en",
+   "about": {
+    "@id": "https://didyou.day/#app"
+   }
+  },
+  {
+   "@type": "MobileApplication",
+   "@id": "https://didyou.day/#app",
+   "name": "Did You? – Birthday Reminder",
+   "url": "https://didyou.day/",
+   "applicationCategory": "LifestyleApplication",
+   "operatingSystem": "iOS 18 or later, Android 8 or later",
+   "description": "Free birthday and anniversary reminder for iPhone and Android. It keeps reminding you through the day until you’ve said happy birthday and tapped Done. No ads, no account, no subscription, no paid upgrade, no limit on people.",
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "downloadUrl": [
+    "https://apps.apple.com/app/id6833823407",
+    "https://play.google.com/store/apps/details?id=app.didyou.android"
+   ],
+   "sameAs": [
+    "https://apps.apple.com/app/id6833823407",
+    "https://play.google.com/store/apps/details?id=app.didyou.android"
+   ]
+  }
+ ]
+}
+</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -37,7 +81,7 @@
 </header>
     <div class="hero-grid">
       <div>
-        <p class="pill"><b>100% free</b> · no ads · no account · no subscription</p>
+        <p class="pill"><b>100% free</b>, no ads, no account, no subscription</p>
         <h1>Forgot Grandma’s birthday again?</h1>
         <p class="lede">This app keeps reminding you until you’ve wished her a happy birthday and tapped Done.</p>
         <div class="get">
