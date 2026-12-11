@@ -219,7 +219,8 @@ html[lang=de] .hero h1{max-width:12ch;font-size:clamp(2.45rem,5.6vw,4.7rem)}
 .g-hero h1{font-size:clamp(2.55rem,5.7vw,4.7rem);max-width:13ch;margin-bottom:.38em}
 .g-hero .lede{max-width:35ch;margin:0}
 .g-byline{margin:1.7em 0 0;font-size:.95rem;font-weight:600;color:var(--on-coral-2)}
-.g-byline span{white-space:nowrap}
+.g-byline span{display:block;white-space:nowrap}
+.g-byline span+span{margin-top:.15em;font-weight:500}
 
 /* The pick card: always white on the coral field, like the hero pill */
 .g-tag{display:inline-block;margin:0 0 16px;padding:.34em .85em;border-radius:999px;background:#0F7A6C;color:#fff;font:700 .84rem/1.2 var(--round);letter-spacing:.01em}
@@ -440,5 +441,6 @@ a.g-name:hover{text-decoration:underline}
 .g-act span{text-align:center}
 .g-hero .pill{max-width:100%;white-space:normal}
 .g-hero .pill b{overflow-wrap:anywhere;hyphens:auto}
+.pill-rest{white-space:nowrap;margin-inline-start:.4em;padding-inline-start:.6em;border-inline-start:2px solid rgba(232,68,62,.35)}
 .closing p.fine{max-width:none;text-wrap:pretty}
 :is(.g-hero,.g-main) :is(h1,h2,h3):lang(de){hyphens:manual}
