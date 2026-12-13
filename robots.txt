@@ -1,6 +1,7 @@
 User-agent: *
 Allow: /
 Disallow: /go/
+Disallow: /get/
 Disallow: /api/
 
 Sitemap: https://didyou.day/sitemap.xml
