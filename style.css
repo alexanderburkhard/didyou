@@ -422,6 +422,10 @@ a.g-name:hover{text-decoration:underline}
 [dir=rtl] .g-vs tbody tr:last-child .g-ours-cell{border-bottom-right-radius:0;border-bottom-left-radius:26px}
 @media (min-width:920px){[dir=rtl] .g-band .stack,[dir=rtl] .g-band .g-cap{margin-left:0;margin-right:auto}}
 @media (max-width:959px){[dir=rtl] .g-compare .g-ours th{box-shadow:none}}
+/* homepage reminder levels: the day runs right to left, like the axis */
+[dir=rtl] .strip i{left:auto;right:var(--x);margin-left:0;margin-right:-3.5px}
+[dir=rtl] .axis{margin-left:0;margin-right:calc(9.5rem + 20px)}
+@media (max-width:599px){[dir=rtl] .axis{margin-right:0}}
 
 /* Scripts where tight negative tracking and a sub-1 line height clip or crowd the glyphs */
 :is(:lang(ja),:lang(ko),:lang(zh),:lang(th),:lang(hi),:lang(mr),:lang(bn),:lang(pa),:lang(gu),:lang(ta),:lang(te),:lang(kn),:lang(ml),:lang(or),:lang(ar),:lang(ur),:lang(he)) :is(h1,h2,h3,.note b){letter-spacing:0}
